@@ -31,7 +31,7 @@ public class SecurityConfig implements WebMvcConfigurer {
                 .permitAll()
             )
             .logout(logout -> logout
-                .logoutSuccessUrl("/")
+                .logoutSuccessUrl("/login?logout")
                 .permitAll()
             );
         return http.build();

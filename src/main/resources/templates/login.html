@@ -162,7 +162,8 @@
         <h1>Unlock the Hub / Join the Crew</h1>
         <p class="subtitle">Tap in once. Run the show from any screen.</p>
 
-        <div th:if="${param.error}" class="alert">Invalid email or password. Try again or click Claim Spot to join!</div>
+        <div th:if="${param.error}" class="alert">Invalid email or password. Please check your credentials and log in below.</div>
+        <div th:if="${param.logout}" class="alert-info">Signed out of the hub. Log in below anytime to jump back in.</div>
         <div th:if="${param.exists}" class="alert-info">This email is already part of the crew! Log in below to enter the hub.</div>
         <div th:if="${param.registered}" class="alert-info">Spot claimed! Log in with your email and password to enter the hub.</div>
         <div th:if="${param.weakPassword}" class="alert">Use 6+ characters with uppercase, lowercase, a number, and a special character.</div>
@@ -174,7 +175,7 @@
 
         <form id="loginForm" th:action="@{/login}" method="post">
             <label>Email Address</label>
-            <input class="field-gap" type="email" name="username" placeholder="you@example.com" required>
+            <input class="field-gap" type="email" name="email" placeholder="you@example.com" required>
             <label>Password</label>
             <input class="field-gap" type="password" name="password" placeholder="Enter password" required>
             <button type="submit" class="submit-btn">Enter Hub →</button>
@@ -220,9 +221,18 @@
             });
         }
         const params = new URLSearchParams(window.location.search);
-        if (params.has('exists') || params.has('registered')) {
+        if (params.has('weakPassword')) {
+            switchMode('register');
+        } else {
             switchMode('login');
         }
+
+        document.getElementById('loginForm').addEventListener('submit', () => {
+            localStorage.setItem('deciderHubMember', 'true');
+        });
+        document.getElementById('registerForm').addEventListener('submit', () => {
+            localStorage.setItem('deciderHubMember', 'true');
+        });
     </script>
 </body>
 </html>
