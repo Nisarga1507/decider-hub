@@ -5,55 +5,79 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Unlock the Hub · VISIT TO REACH</title>
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Noto Sans Kannada', -apple-system, sans-serif; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
         body {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
-            background:
-                linear-gradient(135deg, rgba(254, 252, 232, 0.86), rgba(254, 240, 138, 0.82)),
-                url('/images/login-bg.png?v=2') center center / cover no-repeat fixed;
+            padding: 24px;
+            background: linear-gradient(rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.15)), 
+                        url('/images/login-boat.png') center center / cover no-repeat fixed;
+            position: relative;
         }
+        
+        /* Floating Boat Login Card */
         .login-card {
-            background: rgba(254, 252, 232, 0.95);
-            backdrop-filter: blur(10px);
-            border: 2px solid #facc15;
+            background: rgba(254, 253, 247, 0.96);
+            backdrop-filter: blur(8px);
+            border: 3px solid #38bdf8;
             border-radius: 24px;
-            padding: 32px 28px;
-            max-width: 450px;
+            padding: 34px 30px;
+            max-width: 440px;
             width: 100%;
-            box-shadow: 0 24px 60px rgba(113, 63, 18, 0.18);
+            box-shadow: 0 20px 48px rgba(14, 165, 233, 0.15), 0 4px 12px rgba(0, 0, 0, 0.05);
+            position: relative;
+            z-index: 10;
         }
+
         .top-row {
             display: flex;
             justify-content: flex-end;
-            align-items: center;
-            margin-bottom: 16px;
+            margin-bottom: 12px;
         }
+
         .back-btn {
-            background: #fef9c3;
+            background: #fef08a;
             color: #1e1b4b;
-            border: 1.5px solid #fde047;
-            padding: 7px 13px;
+            border: 1.5px solid #facc15;
+            padding: 6px 14px;
             border-radius: 12px;
             text-decoration: none;
             font-weight: 700;
             font-size: 0.86rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            transition: transform 0.15s ease;
         }
-        h1 { font-size: 1.65rem; font-weight: 900; color: #17133b; margin-bottom: 4px; }
-        .subtitle { color: #4b5563; font-size: 0.92rem; margin-bottom: 18px; }
+        .back-btn:hover { transform: translateY(-1px); background: #fde047; }
+
+        h1 {
+            font-size: 1.62rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.25;
+            margin-bottom: 6px;
+        }
+
+        .subtitle {
+            color: #475569;
+            font-size: 0.92rem;
+            margin-bottom: 22px;
+        }
+
         .alert {
             background: #fef08a;
-            border: 1px solid #eab308;
+            border: 1.5px solid #eab308;
             color: #713f12;
-            padding: 10px 14px;
+            padding: 11px 14px;
             border-radius: 12px;
             font-weight: 700;
-            font-size: 0.88rem;
-            margin-bottom: 14px;
+            font-size: 0.86rem;
+            margin-bottom: 16px;
         }
+
         .tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -61,8 +85,9 @@
             border: 1.5px solid #fde047;
             border-radius: 14px;
             padding: 4px;
-            margin-bottom: 18px;
+            margin-bottom: 20px;
         }
+
         .tab-btn {
             border: none;
             background: transparent;
@@ -71,31 +96,60 @@
             font-weight: 800;
             color: #1e1b4b;
             cursor: pointer;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
+            transition: all 0.2s ease;
         }
-        .tab-btn.active { background: #38bdf8; color: #0f172a; }
-        label { display: block; font-weight: 700; font-size: 0.88rem; color: #1e1b4b; margin-bottom: 5px; }
+
+        .tab-btn.active {
+            background: #38bdf8;
+            color: #ffffff;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.86rem;
+            color: #1e1b4b;
+            margin-bottom: 6px;
+        }
+
         input {
             width: 100%;
             padding: 12px 14px;
             border-radius: 12px;
-            border: 1.5px solid #fde047;
-            background: #fffbeb;
-            font-size: 0.96rem;
-            margin-bottom: 14px;
+            border: 1.5px solid #cbd5e1;
+            background: #ffffff;
+            font-size: 0.95rem;
+            color: #0f172a;
+            margin-bottom: 16px;
+            transition: border-color 0.2s ease;
         }
+        input:focus {
+            outline: none;
+            border-color: #38bdf8;
+            box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
+        }
+
         .submit-btn {
             width: 100%;
             padding: 13px;
             border: none;
             border-radius: 14px;
             background: #38bdf8;
-            color: #0f172a;
+            color: #ffffff;
             font-weight: 800;
             font-size: 1rem;
             cursor: pointer;
+            transition: background 0.2s ease, transform 0.1s ease;
+            margin-top: 4px;
         }
-        .submit-btn:hover { background: #0ea5e9; color: #fff; }
+
+        .submit-btn:hover {
+            background: #0ea5e9;
+        }
+        .submit-btn:active {
+            transform: scale(0.99);
+        }
     </style>
 </head>
 <body>
@@ -107,7 +161,7 @@
         <h1>Unlock the Hub / Join the Crew</h1>
         <p class="subtitle">Tap in once. Run the show from any screen.</p>
 
-        <div th:if="${param.error}" class="alert">Invalid email or password. If you are new, click Claim Spot above to jump right in!</div>
+        <div th:if="${param.error}" class="alert">Invalid email or password. Click Claim Spot below to jump in!</div>
 
         <div class="tabs">
             <button type="button" id="loginTab" class="tab-btn active" onclick="switchMode('login')">Log In</button>
