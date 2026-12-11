@@ -1,0 +1,48 @@
+package com.deciderhub.model;
+
+import jakarta.persistence.*;
+import java.time.LocalDateTime;
+
+@Entity
+public class ContentItem {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String type;
+    private String identityTag;
+    private String titleEn;
+    private String titleHi;
+    @Column(length = 4000)
+    private String bodyEn;
+    @Column(length = 4000)
+    private String bodyHi;
+    @Column(length = 4000)
+    private String depthLore;
+    @Column(length = 4000)
+    private String perspectiveNotes;
+    private String mediaUrl;
+    private LocalDateTime createdAt = LocalDateTime.now();
+
+    public Long getId() { return id; }
+    public void setId(Long id) { this.id = id; }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
+    public String getIdentityTag() { return identityTag; }
+    public void setIdentityTag(String identityTag) { this.identityTag = identityTag; }
+    public String getTitleEn() { return titleEn; }
+    public void setTitleEn(String titleEn) { this.titleEn = titleEn; }
+    public String getTitleHi() { return titleHi; }
+    public void setTitleHi(String titleHi) { this.titleHi = titleHi; }
+    public String getBodyEn() { return bodyEn; }
+    public void setBodyEn(String bodyEn) { this.bodyEn = bodyEn; }
+    public String getBodyHi() { return bodyHi; }
+    public void setBodyHi(String bodyHi) { this.bodyHi = bodyHi; }
+    public String getDepthLore() { return depthLore; }
+    public void setDepthLore(String depthLore) { this.depthLore = depthLore; }
+    public String getPerspectiveNotes() { return perspectiveNotes; }
+    public void setPerspectiveNotes(String perspectiveNotes) { this.perspectiveNotes = perspectiveNotes; }
+    public String getMediaUrl() { return mediaUrl; }
+    public void setMediaUrl(String mediaUrl) { this.mediaUrl = mediaUrl; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+}

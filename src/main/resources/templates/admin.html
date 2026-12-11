@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Decider Hub · Admin Studio</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { margin: 0; font-family: 'Inter', system-ui, sans-serif; background: #f3f0ff; color: #1e1b4b; padding: 28px; }
+        .wrap { max-width: 1180px; margin: 0 auto; }
+        .card { background: #fff; border: 1px solid #e9d5ff; border-radius: 18px; padding: 22px; margin-bottom: 24px; }
+        input, select, textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; border-radius: 10px; border: 1px solid #ddd6fe; margin-bottom: 12px; }
+        button { background: #6d28d9; color: #fff; border: none; padding: 12px 24px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        th, td { text-align: left; padding: 10px; border-bottom: 1px solid #ede9fe; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:18px;">
+        <h1>Admin Studio · Analytics &amp; Publisher</h1>
+        <a th:href="@{/hub}" style="font-weight:700; color:#6d28d9;">&larr; View Live Hub</a>
+    </div>
+
+    <div class="card">
+        <h3>Publish New Script, Meme, Thought or Video</h3>
+        <form th:action="@{/admin/publish}" method="post" enctype="multipart/form-data">
+            <select name="type">
+                <option value="SCRIPT">Recent Released Script</option>
+                <option value="MEME">Meme Identity</option>
+                <option value="VIDEO">Separate Video</option>
+            </select>
+            <input type="text" name="identityTag" placeholder="Identity Tag (e.g., SCRIPT #02 · DECIDER HUB)" required>
+            <input type="text" name="titleEn" placeholder="Title (English)" required>
+            <input type="text" name="titleHi" placeholder="शीर्षक (Hindi)">
+            <textarea name="bodyEn" rows="3" placeholder="Story / Script / Caption (English)" required></textarea>
+            <textarea name="bodyHi" rows="2" placeholder="कहानी / स्क्रिप्ट (Hindi)"></textarea>
+            <textarea name="depthLore" rows="2" placeholder="Depth Explanation (Character Lore / Symbolism)"></textarea>
+            <textarea name="perspectiveNotes" rows="2" placeholder="Perspective Notes"></textarea>
+            <input type="file" name="mediaFile" accept="image/*,video/*">
+            <button type="submit">Publish to All Users</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <h3>Best Script &amp; Engagement Graph</h3>
+        <canvas id="engagementChart" height="90"
+                th:attr="data-labels=${#strings.listJoin(postLabels, '||')},data-scores=${#strings.listJoin(postScores, ',')}">
+        </canvas>
+    </div>
+
+    <div class="card">
+        <h3>User Logins (<span th:text="${#lists.size(users)}">0</span> Registered)</h3>
+        <table>
+            <tr><th>Name</th><th>Email ID</th><th>Role</th><th>Login Count</th><th>Last Login</th></tr>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.name}">Name</td>
+                <td th:text="${u.email}">Email</td>
+                <td th:text="${u.role}">Role</td>
+                <td th:text="${u.loginCount}">0</td>
+                <td th:text="${u.lastLoginAt}">Time</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="card">
+        <h3>User Reactions &amp; Comments (with Mail ID Details)</h3>
+        <table>
+            <tr><th>User Name</th><th>User Mail ID</th><th>Post</th><th>Mode</th><th>Reaction / Rating</th><th>Comment</th></tr>
+            <tr th:each="i : ${interactions}">
+                <td th:text="${i.user.name}">Name</td>
+                <td th:text="${i.user.email}">Email</td>
+                <td th:text="${i.contentItem.titleEn}">Post</td>
+                <td th:text="${i.mode}">Mode</td>
+                <td th:text="${i.reaction != null ? i.reaction : (i.rating != null ? i.rating + '/5' : '-')}">Reaction</td>
+                <td th:text="${i.commentText}">Comment</td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('engagementChart');
+    const labels = canvas.dataset.labels ? canvas.dataset.labels.split('||') : [];
+    const data = canvas.dataset.scores ? canvas.dataset.scores.split(',').map(Number) : [];
+    new Chart(canvas, {
+        type: 'bar',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Total Reactions, Comments & Ratings',
+                data: data,
+                backgroundColor: '#6d28d9',
+                borderRadius: 8
+            }]
+        }
+    });
+</script>
+</body>
+</html>

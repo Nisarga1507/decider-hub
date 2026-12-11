@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ಜೈ ಶ್ರೀ ರಾಮ್ · VISIT TO REACH Login</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Noto Sans Kannada', -apple-system, sans-serif; }
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background:
+                linear-gradient(135deg, rgba(254, 252, 232, 0.86), rgba(254, 240, 138, 0.82)),
+                url('/images/login-bg.png') center center / cover no-repeat fixed;
+        }
+        .login-card {
+            background: rgba(254, 252, 232, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid #facc15;
+            border-radius: 24px;
+            padding: 32px 28px;
+            max-width: 450px;
+            width: 100%;
+            box-shadow: 0 24px 60px rgba(113, 63, 18, 0.18);
+        }
+        .top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .brand {
+            color: #6d28d9;
+            font-weight: 900;
+            font-size: 1rem;
+        }
+        .back-btn {
+            background: #fef9c3;
+            color: #1e1b4b;
+            border: 1.5px solid #fde047;
+            padding: 7px 13px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.86rem;
+        }
+        h1 { font-size: 1.75rem; font-weight: 900; color: #17133b; margin-bottom: 4px; }
+        .namsakara { color: #713f12; font-weight: 800; font-size: 1.05rem; margin-bottom: 8px; }
+        .subtitle { color: #4b5563; font-size: 0.92rem; margin-bottom: 18px; }
+        .alert {
+            background: #fef08a;
+            border: 1px solid #eab308;
+            color: #713f12;
+            padding: 10px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            margin-bottom: 14px;
+        }
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: #fef9c3;
+            border: 1.5px solid #fde047;
+            border-radius: 14px;
+            padding: 4px;
+            margin-bottom: 18px;
+        }
+        .tab-btn {
+            border: none;
+            background: transparent;
+            padding: 10px;
+            border-radius: 10px;
+            font-weight: 800;
+            color: #1e1b4b;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+        .tab-btn.active { background: #6d28d9; color: #fff; }
+        label { display: block; font-weight: 700; font-size: 0.88rem; color: #1e1b4b; margin-bottom: 5px; }
+        input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1.5px solid #fde047;
+            background: #fffbeb;
+            font-size: 0.96rem;
+            margin-bottom: 14px;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 14px;
+            background: #6d28d9;
+            color: #fff;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-card">
+        <div class="top-row">
+            <div class="brand">🙏 ಜೈ ಶ್ರೀ ರಾಮ್</div>
+            <a href="/" class="back-btn">← Home</a>
+        </div>
+
+        <div class="namsakara">ನಮಸ್ಕಾರ · Welcome to VISIT TO REACH</div>
+        <h1>Sign In or Join</h1>
+        <p class="subtitle">Access your workspace on mobile, tablet, or laptop.</p>
+
+        <div th:if="${param.error}" class="alert">Invalid email or password. If you are new, click Register above to enter right away!</div>
+
+        <div class="tabs">
+            <button type="button" id="loginTab" class="tab-btn active" onclick="switchMode('login')">Login</button>
+            <button type="button" id="registerTab" class="tab-btn" onclick="switchMode('register')">Register</button>
+        </div>
+
+        <form id="loginForm" th:action="@{/login}" method="post">
+            <label>Email Address</label>
+            <input type="email" name="username" placeholder="you@example.com" required>
+            <label>Password</label>
+            <input type="password" name="password" placeholder="Enter password" required>
+            <button type="submit" class="submit-btn">Continue to Workspace →</button>
+        </form>
+
+        <form id="registerForm" th:action="@{/register}" method="post" style="display: none;">
+            <label>Full Name</label>
+            <input type="text" name="name" placeholder="Your Name" required>
+            <label>Email Address</label>
+            <input type="email" name="email" placeholder="you@example.com" required>
+            <label>Password</label>
+            <input type="password" name="password" minlength="6" placeholder="Minimum 6 characters" required>
+            <button type="submit" class="submit-btn">Create Account &amp; Enter →</button>
+        </form>
+    </div>
+
+    <script>
+        function switchMode(mode) {
+            const isLogin = mode === 'login';
+            document.getElementById('loginForm').style.display = isLogin ? 'block' : 'none';
+            document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
+            document.getElementById('loginTab').classList.toggle('active', isLogin);
+            document.getElementById('registerTab').classList.toggle('active', !isLogin);
+        }
+    </script>
+</body>
+</html>

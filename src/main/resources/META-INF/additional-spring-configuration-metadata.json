@@ -1,0 +1,14 @@
+{
+  "properties": [
+    {
+      "name": "app.admin.email",
+      "type": "java.lang.String",
+      "description": "Admin email address for Decider Hub."
+    },
+    {
+      "name": "app.admin.password",
+      "type": "java.lang.String",
+      "description": "Admin password for Decider Hub."
+    }
+  ]
+}

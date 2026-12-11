@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VISIT TO REACH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;800;900&family=Noto+Sans+Adlam:wght@700&family=Noto+Sans+Kannada:wght@400;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", "Noto Sans Kannada", -apple-system, sans-serif; }
+        body {
+            background: #fefce8;
+            color: #1e1b4b;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 28px 16px 60px;
+        }
+        .header-block {
+            max-width: 980px;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        h1.adlam-title {
+            font-family: "Noto Sans Adlam", "Inter", sans-serif;
+            font-size: clamp(2.3rem, 5.2vw, 3.6rem);
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            color: #FFF44F;
+            -webkit-text-stroke: 1.8px #38bdf8;
+            text-shadow: 0 3px 0 #38bdf8, 0 6px 14px rgba(56, 189, 248, 0.35);
+            margin-bottom: 6px;
+        }
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 800;
+            font-style: italic;
+            color: #4c1d95;
+            margin-bottom: 14px;
+        }
+        .manifesto-card {
+            width: 100%;
+            background: linear-gradient(135deg, #ffffff 0%, #fef9c3 100%);
+            border-left: 5px solid #6d28d9;
+            border-top: 1px solid #fde047;
+            border-right: 1px solid #fde047;
+            border-bottom: 1px solid #fde047;
+            border-radius: 14px;
+            padding: 18px 22px;
+            box-shadow: 0 10px 28px rgba(30, 27, 75, 0.07);
+        }
+        .custom-description {
+            font-size: 1.06rem;
+            line-height: 1.72;
+            color: #1f2937;
+            letter-spacing: 0.005em;
+        }
+        .custom-description strong {
+            color: #17133b;
+            font-weight: 800;
+        }
+        .scene-wrapper {
+            position: relative;
+            max-width: 980px;
+            width: 100%;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(30, 27, 75, 0.14);
+            border: 3px solid #fde047;
+            background: #fff;
+        }
+        .scene-wrapper img {
+            width: 100%;
+            display: block;
+        }
+        .visit-sign-hotspot {
+            position: absolute;
+            top: 8%;
+            left: 3%;
+            width: 25%;
+            height: 15%;
+            border-radius: 999px;
+            cursor: pointer;
+            display: block;
+            text-decoration: none;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .visit-sign-hotspot:hover {
+            transform: scale(1.03);
+            box-shadow: 0 0 0 4px rgba(109, 40, 217, 0.45), 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="header-block">
+        <h1 class="adlam-title">VISIT TO REACH</h1>
+        <div class="tagline">“Where Fun, Memes and Perspectives Meet!”</div>
+        <div class="manifesto-card">
+            <p class="custom-description">
+                Claim your sovereignty and walk with certitude. Give unreservedly when needed, expect nothing in return, and let every step invite grace. Step into <strong>BA MAGA NINGE AYTHE</strong> for grounded harate, real truth, and good laughs.
+            </p>
+        </div>
+    </div>
+
+    <div class="scene-wrapper">
+        <img src="/images/bus-stop.png" alt="Ba Maga Ninge Aythe Bus Stop">
+        <a href="/login" class="visit-sign-hotspot" title="Tap Visit To Reach to Enter"></a>
+    </div>
+</body>
+</html>

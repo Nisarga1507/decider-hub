@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ಜೈ ಶ್ರೀ ರಾಮ್ · Member Workspace</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Noto Sans Kannada', -apple-system, sans-serif; }
+        body { background: #f8fafc; color: #0f172a; padding-bottom: 60px; }
+        .topbar {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 14px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+        .brand-group { display: flex; align-items: center; gap: 10px; }
+        .brand-title { font-weight: 900; color: #6d28d9; font-size: 1.15rem; }
+        .brand-sub { background: #fef08a; color: #713f12; font-weight: 800; font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; }
+        .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+        .pill-btn {
+            padding: 7px 13px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #fff;
+            color: #1e293b;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+        .pill-btn.primary { background: #6d28d9; color: #fff; border-color: #6d28d9; }
+        .container { max-width: 1120px; margin: 24px auto; padding: 0 16px; display: flex; flex-direction: column; gap: 22px; }
+
+        /* Welcome Banner (Screenshot 1) */
+        .card-box {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
+        }
+        .welcome-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 16px; padding-bottom: 20px; border-bottom: 1px solid #f1f5f9; }
+        .eyebrow-purple { color: #6d28d9; font-weight: 700; font-size: 0.86rem; margin-bottom: 6px; }
+        .welcome-top h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 900; margin-bottom: 6px; }
+        .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-top: 18px; }
+        .stat-label { color: #64748b; font-size: 0.86rem; font-weight: 600; }
+        .stat-val { font-size: 1.55rem; font-weight: 900; margin-top: 4px; }
+
+        /* User Profile (Screenshot 1) */
+        .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 16px; }
+        .field-label { color: #64748b; font-size: 0.82rem; font-weight: 600; }
+        .field-val { font-weight: 800; font-size: 0.98rem; margin-top: 3px; }
+
+        /* 4 Main Category Sections: Script, Video, Thoughts, Post */
+        .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+        .section-header h2 { font-size: 1.35rem; font-weight: 900; }
+        .section-sub { color: #64748b; font-size: 0.9rem; margin-top: 2px; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+        .content-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            overflow: hidden;
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+        .content-card img { width: 100%; height: 175px; object-fit: cover; background: #fefce8; }
+        .card-body { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+        .bio-tag { color: #6d28d9; font-weight: 800; font-size: 0.78rem; margin-bottom: 6px; }
+        .card-title { font-size: 1.12rem; font-weight: 900; line-height: 1.35; margin-bottom: 8px; }
+        .card-desc { color: #475569; font-size: 0.9rem; line-height: 1.5; margin-bottom: 14px; flex: 1; }
+
+        /* 4 Choices per Card: Comment, Like, Details, Perspective */
+        .choice-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+        .choice-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            padding: 8px 10px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            background: #f8fafc;
+            color: #1e293b;
+            font-weight: 700;
+            font-size: 0.82rem;
+            text-decoration: none;
+            cursor: pointer;
+            width: 100%;
+        }
+        .choice-btn:hover { background: #ede9fe; border-color: #c4b5fd; color: #5b21b6; }
+        .share-love-btn {
+            width: 100%;
+            padding: 9px;
+            border-radius: 10px;
+            border: 1.5px solid #fde047;
+            background: #fefce8;
+            color: #713f12;
+            font-weight: 800;
+            font-size: 0.83rem;
+            cursor: pointer;
+        }
+        .share-love-btn:hover { background: #fef08a; }
+
+        /* Saved Content Box (Screenshot 2) */
+        .empty-saved {
+            border: 1.5px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 32px 20px;
+            text-align: center;
+            margin-top: 14px;
+            background: #f8fafc;
+        }
+
+        /* Share Loved Point Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.55);
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            z-index: 60;
+        }
+        .modal-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            max-width: 440px;
+            width: 100%;
+        }
+        .modal-card input, .modal-card textarea {
+            width: 100%;
+            padding: 11px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            margin: 10px 0 14px;
+        }
+    </style>
+</head>
+<body>
+    <header class="topbar">
+        <div class="brand-group">
+            <span class="brand-title">🙏 ಜೈ ಶ್ರೀ ರಾಮ್</span>
+            <span class="brand-sub">ನಮಸ್ಕಾರ · VISIT TO REACH</span>
+        </div>
+        <div class="nav-actions">
+            <a href="/hub?lang=en" class="pill-btn">English</a>
+            <a href="/hub?lang=hi" class="pill-btn">हिंदी</a>
+            <a th:if="${user.role == 'ADMIN'}" href="/admin" class="pill-btn primary">⚙️ Admin Studio</a>
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="pill-btn">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- 1. Welcome Member Workspace Card -->
+        <section class="card-box">
+            <div class="welcome-top">
+                <div>
+                    <div class="eyebrow-purple">ಜೈ ಶ್ರೀ ರಾಮ್ Member Workspace · ನಮಸ್ಕಾರ</div>
+                    <h1>Welcome back, <span th:text="${user.name}">Nisarga</span>!</h1>
+                    <p style="color:#64748b;">Exploring scripts, videos, thoughts, and fresh perspectives at VISIT TO REACH.</p>
+                </div>
+                <a href="#scripts-section" class="pill-btn primary" style="padding:12px 18px;">Explore Depth Stories</a>
+            </div>
+            <div class="stats-row">
+                <div>
+                    <div class="stat-label">Saved Stories</div>
+                    <div class="stat-val" th:text="${savedCount}">0</div>
+                </div>
+                <div>
+                    <div class="stat-label">Your Comments</div>
+                    <div class="stat-val" th:text="${commentCount}">0</div>
+                </div>
+                <div>
+                    <div class="stat-label">Recent Actions</div>
+                    <div class="stat-val" th:text="${recentCount}">0</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. User Profile Card -->
+        <section class="card-box">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                    <h3 style="font-weight:900;">User Profile</h3>
+                    <p style="color:#64748b; font-size:0.88rem;">Your Visit To Reach community identity and character preference</p>
+                </div>
+            </div>
+            <div class="profile-grid">
+                <div>
+                    <div class="field-label">Full Name</div>
+                    <div class="field-val" th:text="${user.name}">Nisarga</div>
+                </div>
+                <div>
+                    <div class="field-label">Email</div>
+                    <div class="field-val" th:text="${user.email}">user@example.com</div>
+                </div>
+                <div>
+                    <div class="field-label">Favorite Character</div>
+                    <div class="field-val" style="color:#6d28d9;">Lord Ganesha &amp; Cool Mushika</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SCRIPT SECTION (4 Choices: Comment, Like, Details, Perspective + Share Loved Point) -->
+        <section id="scripts-section" class="card-box">
+            <div class="section-header">
+                <div>
+                    <h2>📜 Scripts &amp; Storylines</h2>
+                    <div class="section-sub">Original bus-stop dialogues, character scripts, and Kannada-English narratives</div>
+                </div>
+            </div>
+            <div class="cards-grid">
+                <div class="content-card" th:each="item : ${scripts}">
+                    <img th:src="${item.mediaUrl != null ? item.mediaUrl : '/images/bus-stop.png'}" alt="Script Cover">
+                    <div class="card-body">
+                        <div class="bio-tag" th:text="${item.identityTag}">📜 SCRIPT BIO</div>
+                        <div class="card-title" th:text="${lang == 'hi' ? item.titleHi : item.titleEn}">Title</div>
+                        <div class="card-desc" th:text="${lang == 'hi' ? item.bodyHi : item.bodyEn}">Description</div>
+
+                        <div class="choice-grid">
+                            <form th:action="@{'/content/' + ${item.id} + '/interact'}" method="post">
+                                <input type="hidden" name="mode" value="LIKE">
+                                <input type="hidden" name="reaction" value="❤️ Liked">
+                                <input type="hidden" name="returnTo" value="hub">
+                                <button type="submit" class="choice-btn">❤️ Like</button>
+                            </form>
+                            <a th:href="@{'/content/' + ${item.id}(tab='COMMENT', lang=${lang})}" class="choice-btn">💬 Comment</a>
+                            <a th:href="@{'/content/' + ${item.id}(tab='DETAILS', lang=${lang})}" class="choice-btn">📖 Details</a>
+                            <a th:href="@{'/content/' + ${item.id}(tab='PERSPECTIVE', lang=${lang})}" class="choice-btn">🧠 Perspective</a>
+                        </div>
+                        <button type="button" class="share-love-btn"
+                                th:data-id="${item.id}" th:data-title="${item.titleEn}"
+                                onclick="openShareModal(this.getAttribute('data-id'), this.getAttribute('data-title'))">
+                            ✨ Share Which Point You Loved
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. VIDEO SECTION (4 Choices: Comment, Like, Details, Perspective + Share Loved Point) -->
+        <section id="videos-section" class="card-box">
+            <div class="section-header">
+                <div>
+                    <h2>🎬 Featured Videos &amp; Motion</h2>
+                    <div class="section-sub">Animated character scenes, musical moments, and visual stories</div>
+                </div>
+            </div>
+            <div class="cards-grid">
+                <div class="content-card" th:each="item : ${videos}">
+                    <img th:src="${item.mediaUrl != null ? item.mediaUrl : '/images/login-bg.png'}" alt="Video Cover">
+                    <div class="card-body">
+                        <div class="bio-tag" th:text="${item.identityTag}">🎬 VIDEO BIO</div>
+                        <div class="card-title" th:text="${lang == 'hi' ? item.titleHi : item.titleEn}">Title</div>
+                        <div class="card-desc" th:text="${lang == 'hi' ? item.bodyHi : item.bodyEn}">Description</div>
+
+                        <div class="choice-grid">
+                            <form th:action="@{'/content/' + ${item.id} + '/interact'}" method="post">
+                                <input type="hidden" name="mode" value="LIKE">
+                                <input type="hidden" name="reaction" value="❤️ Liked">
+                                <input type="hidden" name="returnTo" value="hub">
+                                <button type="submit" class="choice-btn">❤️ Like</button>
+                            </form>
+                            <a th:href="@{'/content/' + ${item.id}(tab='COMMENT', lang=${lang})}" class="choice-btn">💬 Comment</a>
+                            <a th:href="@{'/content/' + ${item.id}(tab='DETAILS', lang=${lang})}" class="choice-btn">📖 Details</a>
+                            <a th:href="@{'/content/' + ${item.id}(tab='PERSPECTIVE', lang=${lang})}" class="choice-btn">🧠 Perspective</a>
+                        </div>
+                        <button type="button" class="share-love-btn"
+                                th:data-id="${item.id}" th:data-title="${item.titleEn}"
+                                onclick="openShareModal(this.getAttribute('data-id'), this.getAttribute('data-title'))">
+                            ✨ Share Which Point You Loved
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. THOUGHTS SECTION (4 Choices: Like, Comment, Perspective, Details + Share Loved Point) -->
+        <section id="thoughts-section" class="card-box">
+            <div class="section-header">
+                <div>
+                    <h2>💭 Deep Thoughts &amp; Character Lore</h2>
+                    <div class="section-sub">Reflections, character psychology, and hidden symbolism from the bus stop</div>
+                </div>
+            </div>
+            <div class="cards-grid">
+                <div class="content-card" th:each="item : ${thoughts}">
+                    <img th:src="${item.mediaUrl != null ? item.mediaUrl : '/images/bus-stop.png'}" alt="Thoughts Cover">
+                    <div class="card-body">
+                        <div class="bio-tag" th:text="${item.identityTag}">💭 THOUGHTS BIO</div>
+                        <div class="card-title" th:text="${lang == 'hi' ? item.titleHi : item.titleEn}">Title</div>
+                        <div class="card-desc" th:text="${lang == 'hi' ? item.bodyHi : item.bodyEn}">Description</div>
+
+                        <div class="choice-grid">
+                            <form th:action="@{'/content/' + ${item.id} + '/interact'}" method="post">
+                                <input type="hidden" name="mode" value="LIKE">
+                                <input type="hidden" name="reaction" value="❤️ Liked">
+                                <input type="hidden" name="returnTo" value="hub">
+                                <button type="submit" class="choice-btn">❤️ Like</button>
+                            </form>
+                            <a th:href="@{'/content/' + ${item.id}(tab='COMMENT', lang=${lang})}" class="choice-btn">💬 Comment</a>
+                            <a th:href="@{'/content/' + ${item.id}(tab='PERSPECTIVE', lang=${lang})}" class="choice-btn">🧠 Perspective</a>
+                            <a th:href="@{'/content/' + ${item.id}(tab='DETAILS', lang=${lang})}" class="choice-btn">📖 Details</a>
+                        </div>
+                        <button type="button" class="share-love-btn"
+                                th:data-id="${item.id}" th:data-title="${item.titleEn}"
+                                onclick="openShareModal(this.getAttribute('data-id'), this.getAttribute('data-title'))">
+                            ✨ Share Which Point You Loved
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. POST SECTION (4 Choices: Like, Comment, Perspective, Details + Share Loved Point) -->
+        <section id="posts-section" class="card-box">
+            <div class="section-header">
+                <div>
+                    <h2>📮 Community Posts &amp; Memes</h2>
+                    <div class="section-sub">Daily fun memes, visual drops, and open discussions</div>
+                </div>
+            </div>
+            <div class="cards-grid">
+                <div class="content-card" th:each="item : ${posts}">
+                    <img th:src="${item.mediaUrl != null ? item.mediaUrl : '/images/login-bg.png'}" alt="Post Cover">
+                    <div class="card-body">
+                        <div class="bio-tag" th:text="${item.identityTag}">📮 POST BIO</div>
+                        <div class="card-title" th:text="${lang == 'hi' ? item.titleHi : item.titleEn}">Title</div>
+                        <div class="card-desc" th:text="${lang == 'hi' ? item.bodyHi : item.bodyEn}">Description</div>
+
+                        <div class="choice-grid">
+                            <form th:action="@{'/content/' + ${item.id} + '/interact'}" method="post">
+                                <input type="hidden" name="mode" value="LIKE">
+                                <input type="hidden" name="reaction" value="❤️ Liked">
+                                <input type="hidden" name="returnTo" value="hub">
+                                <button type="submit" class="choice-btn">❤️ Like</button>
+                            </form>
+                            <a th:href="@{'/content/' + ${item.id}(tab='COMMENT', lang=${lang})}" class="choice-btn">💬 Comment</a>
+                            <a th:href="@{'/content/' + ${item.id}(tab='PERSPECTIVE', lang=${lang})}" class="choice-btn">🧠 Perspective</a>
+                            <a th:href="@{'/content/' + ${item.id}(tab='DETAILS', lang=${lang})}" class="choice-btn">📖 Details</a>
+                        </div>
+                        <button type="button" class="share-love-btn"
+                                th:data-id="${item.id}" th:data-title="${item.titleEn}"
+                                onclick="openShareModal(this.getAttribute('data-id'), this.getAttribute('data-title'))">
+                            ✨ Share Which Point You Loved
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Saved Content Card (Screenshot 2) -->
+        <section class="card-box">
+            <div class="section-header">
+                <div>
+                    <h2>🔖 Saved Content</h2>
+                    <div class="section-sub">Meme breakdowns and stories you have bookmarked for quick reading</div>
+                </div>
+            </div>
+            <div th:if="${#lists.isEmpty(savedItems)}" class="empty-saved">
+                <div style="font-size:1.8rem; margin-bottom:8px;">🔖</div>
+                <h3>No saved stories in your collection yet</h3>
+                <p style="color:#64748b; margin:6px 0 16px;">Open any card's Details page and click Save Content to keep it here.</p>
+                <a href="#scripts-section" class="pill-btn primary" style="padding:10px 18px;">Open Depth Page →</a>
+            </div>
+            <div th:if="${!#lists.isEmpty(savedItems)}" class="cards-grid" style="margin-top:14px;">
+                <div class="content-card" th:each="s : ${savedItems}">
+                    <div class="card-body">
+                        <div class="bio-tag" th:text="${s.identityTag}">SAVED</div>
+                        <div class="card-title" th:text="${s.titleEn}">Saved Title</div>
+                        <a th:href="@{'/content/' + ${s.id}(tab='DETAILS')}" class="choice-btn">📖 Open Saved Story</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Share Which Point You Loved Modal -->
+    <div id="shareModal" class="modal" onclick="if(event.target===this)this.style.display='none'">
+        <div class="modal-card">
+            <h3 style="font-weight:900;">✨ Share Which Point You Loved</h3>
+            <p id="sharePostTitle" style="color:#6d28d9; font-weight:700; margin-top:4px;"></p>
+            <form id="shareForm" method="post">
+                <input type="hidden" name="mode" value="LOVED_POINT">
+                <input type="hidden" name="returnTo" value="hub">
+                <label style="display:block; margin-top:12px; font-weight:700;">Which line, scene, or point did you love most?</label>
+                <textarea name="reaction" rows="3" placeholder="e.g., Loved Ganesha vibing with headphones while Brahma rushes past!" required></textarea>
+                <div style="display:flex; gap:10px;">
+                    <button type="submit" class="pill-btn primary" style="flex:1; padding:11px;">Send &amp; Share ✨</button>
+                    <button type="button" class="pill-btn" onclick="document.getElementById('shareModal').style.display='none'">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openShareModal(id, title) {
+            document.getElementById('sharePostTitle').innerText = title;
+            document.getElementById('shareForm').action = '/content/' + id + '/interact';
+            document.getElementById('shareModal').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
