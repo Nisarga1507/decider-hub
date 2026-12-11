@@ -121,20 +121,20 @@ public class HubController {
                                @RequestParam String password,
                                HttpServletRequest request) {
         String cleanEmail = email.trim().toLowerCase();
-        Optional<AppUser> existing = userRepo.findByEmailIgnoreCase(cleanEmail);
-        AppUser user;
-        if (existing.isPresent()) {
-            // Update password & log them right in so they never get stuck registering twice
-            user = existing.get();
-            user.setName(name.trim());
-            user.setPassword(passwordEncoder.encode(password));
-        } else {
-            user = new AppUser();
-            user.setName(name.trim());
-            user.setEmail(cleanEmail);
-            user.setPassword(passwordEncoder.encode(password));
-            user.setRole(cleanEmail.equalsIgnoreCase(adminEmail) ? "ADMIN" : "USER");
+        if (userRepo.findByEmailIgnoreCase(cleanEmail).isPresent()) {
+            return "redirect:/login?exists=true";
         }
+
+        String strongPasswordRegex = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[^A-Za-z0-9]).{6,}$";
+        if (password == null || !password.matches(strongPasswordRegex)) {
+            return "redirect:/login?weakPassword=true";
+        }
+
+        AppUser user = new AppUser();
+        user.setName(name.trim());
+        user.setEmail(cleanEmail);
+        user.setPassword(passwordEncoder.encode(password));
+        user.setRole(cleanEmail.equalsIgnoreCase(adminEmail) ? "ADMIN" : "USER");
         user.setLoginCount(user.getLoginCount() + 1);
         user.setLastLoginAt(LocalDateTime.now());
         userRepo.save(user);

@@ -17,8 +17,6 @@
                 url('/images/login-bg.png?v=3') center center / cover no-repeat fixed;
             position: relative;
         }
-
-        /* Sky-Blue Bordered Login Card */
         .login-card {
             background: rgba(254, 253, 247, 0.95);
             backdrop-filter: blur(10px);
@@ -31,13 +29,11 @@
             position: relative;
             z-index: 10;
         }
-
         .top-row {
             display: flex;
             justify-content: flex-end;
             margin-bottom: 12px;
         }
-
         .back-btn {
             background: #fef08a;
             color: #1e1b4b;
@@ -53,7 +49,6 @@
             transition: transform 0.15s ease;
         }
         .back-btn:hover { transform: translateY(-1px); background: #fde047; }
-
         h1 {
             font-size: 1.62rem;
             font-weight: 800;
@@ -61,13 +56,11 @@
             line-height: 1.25;
             margin-bottom: 6px;
         }
-
         .subtitle {
             color: #475569;
             font-size: 0.92rem;
             margin-bottom: 22px;
         }
-
         .alert {
             background: #fef08a;
             border: 1.5px solid #eab308;
@@ -78,7 +71,16 @@
             font-size: 0.86rem;
             margin-bottom: 16px;
         }
-
+        .alert-info {
+            background: #e0f2fe;
+            border: 1.5px solid #38bdf8;
+            color: #0c4a6e;
+            padding: 11px 14px;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 0.86rem;
+            margin-bottom: 16px;
+        }
         .tabs {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -88,7 +90,6 @@
             padding: 4px;
             margin-bottom: 20px;
         }
-
         .tab-btn {
             border: none;
             background: transparent;
@@ -100,12 +101,10 @@
             font-size: 0.92rem;
             transition: all 0.2s ease;
         }
-
         .tab-btn.active {
             background: #38bdf8;
             color: #ffffff;
         }
-
         label {
             display: block;
             font-weight: 700;
@@ -113,7 +112,6 @@
             color: #1e1b4b;
             margin-bottom: 6px;
         }
-
         input {
             width: 100%;
             padding: 12px 14px;
@@ -122,15 +120,22 @@
             background: #ffffff;
             font-size: 0.95rem;
             color: #0f172a;
-            margin-bottom: 16px;
+            margin-bottom: 6px;
             transition: border-color 0.2s ease;
         }
+        .field-gap { margin-bottom: 16px; }
         input:focus {
             outline: none;
             border-color: #38bdf8;
             box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2);
         }
-
+        .hint {
+            display: block;
+            font-size: 0.78rem;
+            color: #475569;
+            margin-bottom: 16px;
+            line-height: 1.35;
+        }
         .submit-btn {
             width: 100%;
             padding: 13px;
@@ -144,13 +149,8 @@
             transition: background 0.2s ease, transform 0.1s ease;
             margin-top: 4px;
         }
-
-        .submit-btn:hover {
-            background: #0ea5e9;
-        }
-        .submit-btn:active {
-            transform: scale(0.99);
-        }
+        .submit-btn:hover { background: #0ea5e9; }
+        .submit-btn:active { transform: scale(0.99); }
     </style>
 </head>
 <body>
@@ -162,7 +162,10 @@
         <h1>Unlock the Hub / Join the Crew</h1>
         <p class="subtitle">Tap in once. Run the show from any screen.</p>
 
-        <div th:if="${param.error}" class="alert">Invalid email or password. Click Claim Spot below to jump in!</div>
+        <div th:if="${param.error}" class="alert">Invalid email or password. Try again or click Claim Spot to join!</div>
+        <div th:if="${param.exists}" class="alert-info">This email is already part of the crew! Log in below to enter the hub.</div>
+        <div th:if="${param.registered}" class="alert-info">Spot claimed! Log in with your email and password to enter the hub.</div>
+        <div th:if="${param.weakPassword}" class="alert">Use 6+ characters with uppercase, lowercase, a number, and a special character.</div>
 
         <div class="tabs">
             <button type="button" id="loginTab" class="tab-btn active" onclick="switchMode('login')">Log In</button>
@@ -171,19 +174,29 @@
 
         <form id="loginForm" th:action="@{/login}" method="post">
             <label>Email Address</label>
-            <input type="email" name="username" placeholder="you@example.com" required>
+            <input class="field-gap" type="email" name="username" placeholder="you@example.com" required>
             <label>Password</label>
-            <input type="password" name="password" placeholder="Enter password" required>
+            <input class="field-gap" type="password" name="password" placeholder="Enter password" required>
             <button type="submit" class="submit-btn">Enter Hub →</button>
         </form>
 
         <form id="registerForm" th:action="@{/register}" method="post" style="display: none;">
             <label>Full Name</label>
-            <input type="text" name="name" placeholder="Your Name" required>
+            <input class="field-gap" type="text" name="name" placeholder="Your Name" required>
             <label>Email Address</label>
-            <input type="email" name="email" placeholder="you@example.com" required>
+            <input class="field-gap" type="email" name="email" placeholder="you@example.com" required>
             <label>Password</label>
-            <input type="password" name="password" minlength="6" placeholder="Minimum 6 characters" required>
+            <input
+                type="password"
+                id="regPassword"
+                name="password"
+                minlength="6"
+                pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{6,}$"
+                title="6+ characters with uppercase, lowercase, a number, and a special character"
+                placeholder="e.g. Pass#1"
+                required
+            >
+            <small class="hint">6+ chars with 1 uppercase, 1 lowercase, 1 number &amp; 1 special character (e.g. <code>Pass#1</code>).</small>
             <button type="submit" class="submit-btn">Lock It In →</button>
         </form>
     </div>
@@ -195,6 +208,20 @@
             document.getElementById('registerForm').style.display = isLogin ? 'none' : 'block';
             document.getElementById('loginTab').classList.toggle('active', isLogin);
             document.getElementById('registerTab').classList.toggle('active', !isLogin);
+        }
+
+        const regPw = document.getElementById('regPassword');
+        if (regPw) {
+            regPw.addEventListener('input', () => {
+                const ok = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{6,}$/.test(regPw.value);
+                regPw.setCustomValidity(
+                    ok ? '' : 'Use 6+ characters with uppercase, lowercase, a number, and a special character.'
+                );
+            });
+        }
+        const params = new URLSearchParams(window.location.search);
+        if (params.has('exists') || params.has('registered')) {
+            switchMode('login');
         }
     </script>
 </body>
