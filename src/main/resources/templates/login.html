@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VISIT TO REACH Login</title>
+    <title>Unlock the Hub · VISIT TO REACH</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', 'Noto Sans Kannada', -apple-system, sans-serif; }
         body {
@@ -14,7 +14,7 @@
             padding: 20px;
             background:
                 linear-gradient(135deg, rgba(254, 252, 232, 0.86), rgba(254, 240, 138, 0.82)),
-                url('/images/login-bg.png') center center / cover no-repeat fixed;
+                url('/images/login-bg.png?v=2') center center / cover no-repeat fixed;
         }
         .login-card {
             background: rgba(254, 252, 232, 0.95);
@@ -42,7 +42,7 @@
             font-weight: 700;
             font-size: 0.86rem;
         }
-        h1 { font-size: 1.75rem; font-weight: 900; color: #17133b; margin-bottom: 4px; }
+        h1 { font-size: 1.65rem; font-weight: 900; color: #17133b; margin-bottom: 4px; }
         .subtitle { color: #4b5563; font-size: 0.92rem; margin-bottom: 18px; }
         .alert {
             background: #fef08a;
@@ -104,14 +104,14 @@
             <a href="/" class="back-btn">← Home</a>
         </div>
 
-        <h1>Sign In or Join</h1>
+        <h1>Unlock the Hub / Join the Crew</h1>
         <p class="subtitle">Access your workspace on mobile, tablet, or laptop.</p>
 
-        <div th:if="${param.error}" class="alert">Invalid email or password. If you are new, click Register above to enter right away!</div>
+        <div th:if="${param.error}" class="alert">Invalid email or password. If you are new, click Claim Spot above to jump right in!</div>
 
         <div class="tabs">
-            <button type="button" id="loginTab" class="tab-btn active" onclick="switchMode('login')">Login</button>
-            <button type="button" id="registerTab" class="tab-btn" onclick="switchMode('register')">Register</button>
+            <button type="button" id="loginTab" class="tab-btn active" onclick="switchMode('login')">Log In</button>
+            <button type="button" id="registerTab" class="tab-btn" onclick="switchMode('register')">Claim Spot</button>
         </div>
 
         <form id="loginForm" th:action="@{/login}" method="post">
@@ -119,7 +119,7 @@
             <input type="email" name="username" placeholder="you@example.com" required>
             <label>Password</label>
             <input type="password" name="password" placeholder="Enter password" required>
-            <button type="submit" class="submit-btn">Continue to Workspace →</button>
+            <button type="submit" class="submit-btn">Enter Hub →</button>
         </form>
 
         <form id="registerForm" th:action="@{/register}" method="post" style="display: none;">
@@ -129,7 +129,7 @@
             <input type="email" name="email" placeholder="you@example.com" required>
             <label>Password</label>
             <input type="password" name="password" minlength="6" placeholder="Minimum 6 characters" required>
-            <button type="submit" class="submit-btn">Create Account &amp; Enter →</button>
+            <button type="submit" class="submit-btn">Lock It In →</button>
         </form>
     </div>
 
