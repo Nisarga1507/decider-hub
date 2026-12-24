@@ -9,6 +9,7 @@ public class ContentItem {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String type;
+    private String cardRank; // K=Story, Q=Video, J=Means, A=Thought
     private String identityTag;
     private String titleEn;
     private String titleHi;
@@ -22,11 +23,14 @@ public class ContentItem {
     private String perspectiveNotes;
     private String mediaUrl;
     private LocalDateTime createdAt = LocalDateTime.now();
+    private LocalDateTime publishAt; // Scheduled release date/time
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getType() { return type; }
     public void setType(String type) { this.type = type; }
+    public String getCardRank() { return cardRank; }
+    public void setCardRank(String cardRank) { this.cardRank = cardRank; }
     public String getIdentityTag() { return identityTag; }
     public void setIdentityTag(String identityTag) { this.identityTag = identityTag; }
     public String getTitleEn() { return titleEn; }
@@ -45,4 +49,6 @@ public class ContentItem {
     public void setMediaUrl(String mediaUrl) { this.mediaUrl = mediaUrl; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
+    public LocalDateTime getPublishAt() { return publishAt; }
+    public void setPublishAt(LocalDateTime publishAt) { this.publishAt = publishAt; }
 }

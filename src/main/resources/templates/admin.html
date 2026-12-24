@@ -23,7 +23,32 @@
 
  <div class="card">
  <h3>Publish New Script, Meme, Thought or Video</h3>
+ <div th:if="${param.otpSent}" style="padding:10px;background:#e6f4ea;color:#1e4620;border-radius:6px;margin-bottom:12px;">6-digit OTP sent to nisargahsn15@gmail.com (valid for 5 minutes).</div>
+ <div th:if="${param.invalidOtp}" style="padding:10px;background:#fce8e6;color:#a50e0e;border-radius:6px;margin-bottom:12px;">Invalid or expired OTP. Please request a new OTP before publishing.</div>
+ <div th:if="${param.otpError}" style="padding:10px;background:#fef7e0;color:#8a5300;border-radius:6px;margin-bottom:12px;">Could not send OTP email. Check Gmail SMTP app password in Render Environment Variables.</div>
+ <div th:if="${param.published}" style="padding:10px;background:#e6f4ea;color:#1e4620;border-radius:6px;margin-bottom:12px;">Card published/scheduled successfully.</div>
+
+ <form th:action="@{/admin/send-otp}" method="post" style="margin-bottom:12px;">
+     <button type="submit" style="padding:8px 14px;background:#1f2937;color:#fff;border:none;border-radius:6px;cursor:pointer;">Send OTP to Admin Email</button>
+ </form>
+
  <form th:action="@{/admin/publish}" method="post" enctype="multipart/form-data">
+     <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px;">
+         <label>Card Deck Rank:
+             <select name="cardRank" required>
+                 <option value="K">K (King) - Story</option>
+                 <option value="Q">Q (Queen) - Video</option>
+                 <option value="J">J (Jack) - Means</option>
+                 <option value="A">A (Ace) - Thought</option>
+             </select>
+         </label>
+         <label>Schedule Release (optional):
+             <input type="datetime-local" name="publishAt">
+         </label>
+         <label>6-Digit Admin OTP:
+             <input type="text" name="otp" maxlength="6" placeholder="123456" required>
+         </label>
+     </div>
  <select name="type">
  <option value="SCRIPT">Recent Released Script</option>
  <option value="MEME">Meme Identity</option>
@@ -51,13 +76,15 @@
  <div class="card">
  <h3>User Logins (<span th:text="${#lists.size(users)}">0</span> Registered)</h3>
  <table>
- <tr><th>Name</th><th>Email ID</th><th>Role</th><th>Login Count</th><th>Last Login</th></tr>
+ <tr><th>Name</th><th>Email ID</th><th>Role</th><th>Login Count</th><th>Last Login</th>
+ <th>Last Logout</th></tr>
  <tr th:each="u : ${users}">
  <td th:text="${u.name}">Name</td>
  <td th:text="${u.email}">Email</td>
  <td th:text="${u.role}">Role</td>
  <td th:text="${u.loginCount}">0</td>
  <td th:text="${u.lastLoginAt}">Time</td>
+ <td th:text="${u.lastLogoutAt != null ? u.lastLogoutAt : '-'}">Logout</td>
  </tr>
  </table>
  </div>

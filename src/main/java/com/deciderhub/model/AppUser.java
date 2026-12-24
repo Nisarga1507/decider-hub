@@ -16,6 +16,7 @@ public class AppUser {
     private String role;
     private int loginCount = 0;
     private LocalDateTime lastLoginAt;
+    private LocalDateTime lastLogoutAt;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -31,4 +32,6 @@ public class AppUser {
     public void setLoginCount(int loginCount) { this.loginCount = loginCount; }
     public LocalDateTime getLastLoginAt() { return lastLoginAt; }
     public void setLastLoginAt(LocalDateTime lastLoginAt) { this.lastLoginAt = lastLoginAt; }
+    public LocalDateTime getLastLogoutAt() { return lastLogoutAt; }
+    public void setLastLogoutAt(LocalDateTime lastLogoutAt) { this.lastLogoutAt = lastLogoutAt; }
 }

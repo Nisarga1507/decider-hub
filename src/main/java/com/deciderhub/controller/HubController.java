@@ -1,5 +1,12 @@
 package com.deciderhub.controller;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.mail.SimpleMailMessage;
+import org.springframework.mail.javamail.JavaMailSender;
+import java.security.SecureRandom;
+import java.time.LocalDateTime;
+
 import com.deciderhub.model.*;
 import com.deciderhub.repository.*;
 import com.deciderhub.service.NotificationService;
@@ -232,6 +239,41 @@ public class HubController {
         return "redirect:/content/" + id + "?tab=" + mode + "&lang=" + lang;
     }
 
+    @Value("${app.admin.email:nisargahsn15@gmail.com}")
+    private String adminEmail;
+
+    @Autowired(required = false)
+    private JavaMailSender mailSender;
+
+    private volatile String activeOtp;
+    private volatile LocalDateTime otpExpiresAt;
+
+    @PostMapping("/admin/send-otp")
+    public String sendAdminOtp(Authentication auth) {
+        if (auth == null || !auth.getName().equalsIgnoreCase(adminEmail)) {
+            return "redirect:/hub?unauthorized";
+        }
+        String otp = String.format("%06d", new SecureRandom().nextInt(1_000_000));
+        this.activeOtp = otp;
+        this.otpExpiresAt = LocalDateTime.now().plusMinutes(5);
+
+        if (mailSender != null) {
+            try {
+                SimpleMailMessage msg = new SimpleMailMessage();
+                msg.setTo(adminEmail);
+                msg.setSubject("Decider Hub Admin Upload OTP: " + otp);
+                msg.setText("Your 6-digit OTP to publish a card on Decider Hub is: " + otp + "
+
+This code expires in 5 minutes.");
+                mailSender.send(msg);
+            } catch (Exception e) {
+                System.err.println("OTP email failed: " + e.getMessage());
+                return "redirect:/admin?otpError";
+            }
+        }
+        return "redirect:/admin?otpSent";
+    }
+
     @GetMapping("/admin")
     public String adminDashboard(Authentication auth, Model model) {
         AppUser admin = userRepo.findByEmailIgnoreCase(auth.getName()).orElseThrow();
@@ -254,6 +296,9 @@ public class HubController {
 
     @PostMapping("/admin/publish")
     public String publishContent(@RequestParam String type,
+                                 @RequestParam(defaultValue = "K") String cardRank,
+                                 @RequestParam String otp,
+                                 @RequestParam(required = false) String publishAt,
                                  @RequestParam String identityTag,
                                  @RequestParam String titleEn,
                                  @RequestParam String titleHi,
@@ -262,8 +307,18 @@ public class HubController {
                                  @RequestParam String depthLore,
                                  @RequestParam String perspectiveNotes,
                                  @RequestParam(required = false) MultipartFile mediaFile) throws Exception {
+        if (activeOtp == null || otpExpiresAt == null || LocalDateTime.now().isAfter(otpExpiresAt) || !activeOtp.equals(otp.trim())) {
+            return "redirect:/admin?invalidOtp";
+        }
+        activeOtp = null;
+        otpExpiresAt = null;
+
         ContentItem item = new ContentItem();
         item.setType(type);
+        item.setCardRank(cardRank.toUpperCase());
+        if (publishAt != null && !publishAt.isBlank()) {
+            item.setPublishAt(LocalDateTime.parse(publishAt));
+        }
         item.setIdentityTag(identityTag);
         item.setTitleEn(titleEn);
         item.setTitleHi(titleHi);
