@@ -306,7 +306,12 @@ public class HubController {
                                  @RequestParam String bodyHi,
                                  @RequestParam String depthLore,
                                  @RequestParam String perspectiveNotes,
-                                 @RequestParam(required = false) MultipartFile mediaFile) throws Exception {
+                                 @RequestParam(required = false) MultipartFile mediaFile,
+                                 @RequestParam(required = false) String seriesKey,
+                                 @RequestParam(required = false) String introCharacter,
+                                 @RequestParam(required = false) String introRole,
+                                 @RequestParam(required = false) String introNote,
+                                 @RequestParam(required = false) MultipartFile characterPng) throws Exception {
         if (activeOtp == null || otpExpiresAt == null || LocalDateTime.now().isAfter(otpExpiresAt) || !activeOtp.equals(otp.trim())) {
             return "redirect:/admin?invalidOtp";
         }
@@ -332,6 +337,26 @@ public class HubController {
             String filename = System.currentTimeMillis() + "_" + mediaFile.getOriginalFilename();
             Files.copy(mediaFile.getInputStream(), Paths.get("uploads", filename), StandardCopyOption.REPLACE_EXISTING);
             item.setMediaUrl("/uploads/" + filename);
+            if (seriesKey != null && !seriesKey.isBlank()) item.setSeriesKey(seriesKey.trim());
+            if (introCharacter != null && !introCharacter.isBlank()) item.setIntroCharacter(introCharacter.trim());
+            if (introRole != null && !introRole.isBlank()) item.setIntroRole(introRole.trim());
+            if (introNote != null && !introNote.isBlank()) item.setIntroNote(introNote.trim());
+            if (characterPng != null && !characterPng.isEmpty()) {
+                String ctype = characterPng.getContentType();
+                String orig = characterPng.getOriginalFilename() != null ? characterPng.getOriginalFilename().toLowerCase() : "";
+                if (!"image/png".equalsIgnoreCase(ctype) && !orig.endsWith(".png")) {
+                    throw new IllegalArgumentException("Character card must be a PNG file.");
+                }
+                java.nio.file.Path charDir = java.nio.file.Paths.get("uploads", "characters");
+                java.nio.file.Files.createDirectories(charDir);
+                String charName = java.util.UUID.randomUUID() + "-character.png";
+                java.nio.file.Files.copy(
+                    characterPng.getInputStream(),
+                    charDir.resolve(charName),
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING
+                );
+                item.setCharacterPngUrl("/uploads/characters/" + charName);
+            }
         }
         contentRepo.save(item);
         return "redirect:/admin?published";

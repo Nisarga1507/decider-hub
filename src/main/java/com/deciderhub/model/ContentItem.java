@@ -23,7 +23,12 @@ public class ContentItem {
     private String perspectiveNotes;
     private String mediaUrl;
     private LocalDateTime createdAt = LocalDateTime.now();
-    private LocalDateTime publishAt; // Scheduled release date/time
+    private LocalDateTime publishAt;
+    private String seriesKey;
+    private String introCharacter;
+    private String introRole;
+    private String introNote;
+    private String characterPngUrl;
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
@@ -51,4 +56,15 @@ public class ContentItem {
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public LocalDateTime getPublishAt() { return publishAt; }
     public void setPublishAt(LocalDateTime publishAt) { this.publishAt = publishAt; }
+
+    public String getSeriesKey() { return seriesKey; }
+    public void setSeriesKey(String seriesKey) { this.seriesKey = seriesKey; }
+    public String getIntroCharacter() { return introCharacter; }
+    public void setIntroCharacter(String introCharacter) { this.introCharacter = introCharacter; }
+    public String getIntroRole() { return introRole; }
+    public void setIntroRole(String introRole) { this.introRole = introRole; }
+    public String getIntroNote() { return introNote; }
+    public void setIntroNote(String introNote) { this.introNote = introNote; }
+    public String getCharacterPngUrl() { return characterPngUrl; }
+    public void setCharacterPngUrl(String characterPngUrl) { this.characterPngUrl = characterPngUrl; }
 }
