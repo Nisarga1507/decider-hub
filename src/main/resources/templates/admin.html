@@ -130,5 +130,99 @@
  }
  });
 </script>
+<!-- ATHMA_SECTOR_CIRCLES_START -->
+<style>
+  body {
+    background: #eaf4ff !important;
+    color: #0b2545;
+  }
+  .athma-sector-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 20px 0;
+    align-items: flex-start;
+  }
+  .athma-sector-card {
+    background: #ffffff;
+    border: 1px solid #bfdbfe;
+    border-radius: 22px;
+    padding: 16px;
+    width: 310px;
+    box-shadow: 0 6px 18px rgba(30, 64, 175, 0.06);
+  }
+  .athma-circle-btn {
+    width: 76px;
+    height: 76px;
+    border-radius: 999px;
+    border: 2px solid #60a5fa;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 28px;
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 12px;
+    cursor: pointer;
+  }
+  .athma-sector-body {
+    display: none;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid #dbeafe;
+    font-size: 13px;
+  }
+  .athma-sector-card.open .athma-sector-body {
+    display: block;
+  }
+  .athma-criteria {
+    background: #f0f7ff;
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-top: 6px;
+    color: #335c81;
+    font-size: 12px;
+  }
+</style>
+
+<section class="athma-sector-grid" aria-label="Sector cards">
+  <div class="athma-sector-card" th:each="i : ${interactions}">
+    <button type="button"
+            class="athma-circle-btn"
+            th:text="${i.contentType != null && !#strings.isEmpty(i.contentType) ? #strings.substring(i.contentType, 0, 1).toUpperCase() : 'C'}"
+            onclick="this.closest('.athma-sector-card').classList.toggle('open')">
+      C
+    </button>
+    <div style="text-align:center; font-weight:600;" th:text="${i.contentType}">SECTOR</div>
+
+    <div class="athma-sector-body">
+      <p><strong>Publish / Activity Time:</strong>
+        <span th:text="${i.createdAt != null ? i.createdAt : 'Not scheduled'}">—</span>
+      </p>
+
+      <form th:action="@{/admin/publish}" method="post" enctype="multipart/form-data">
+        <input type="hidden" th:if="${_csrf != null}" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <label style="display:block; margin-bottom:4px;">Upload File / Character PNG</label>
+        <input type="file" name="mediaFile" accept="image/*,video/*">
+        <input type="file" name="characterPng" accept="image/png" style="margin-top:6px;">
+        <button type="submit" style="margin-top:8px;">Upload</button>
+      </form>
+
+      <div style="margin-top:10px;">
+        <strong>Comments / Notes</strong>
+        <p th:text="${i.commentText != null ? i.commentText : 'No comments recorded for this item.'}">—</p>
+      </div>
+
+      <div style="margin-top:10px;">
+        <strong>Hourly Reach Analysis</strong>
+        <div th:text="'Recorded interactions in feed: ' + ${#lists.size(interactions)}">0</div>
+        <div class="athma-criteria">
+          Analysis criteria: (1) views/events in the hour window, (2) unique reader sessions, (3) comment velocity, (4) prelude-to-card click-through.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ATHMA_SECTOR_CIRCLES_END -->
 </body>
 </html>
