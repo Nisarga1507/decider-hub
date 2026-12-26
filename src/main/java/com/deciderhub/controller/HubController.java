@@ -266,8 +266,7 @@ public class HubController {
                 SimpleMailMessage msg = new SimpleMailMessage();
                 msg.setTo(adminEmail);
                 msg.setSubject("Decider Hub Admin Upload OTP: " + otp);
-                msg.setText("Your 6-digit OTP to publish a card on Decider Hub is: " + otp + "
-This code expires in 5 minutes.");
+                msg.setText("Your 6-digit OTP to publish a card on Decider Hub is: " + otp + "\nThis code expires in 5 minutes.");
                 mailSender.send(msg);
             } catch (Exception e) {
                 System.err.println("OTP email failed: " + e.getMessage());
