@@ -243,8 +243,6 @@ public class HubController {
         return "redirect:/content/" + id + "?tab=" + mode + "&lang=" + lang;
     }
 
-    @Value("${app.admin.email:nisargahsn15@gmail.com}")
-    private String adminEmail;
 
     @Autowired(required = false)
     private JavaMailSender mailSender;
