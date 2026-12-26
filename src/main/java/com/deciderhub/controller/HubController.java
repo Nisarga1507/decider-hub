@@ -267,7 +267,6 @@ public class HubController {
                 msg.setTo(adminEmail);
                 msg.setSubject("Decider Hub Admin Upload OTP: " + otp);
                 msg.setText("Your 6-digit OTP to publish a card on Decider Hub is: " + otp + "
-
 This code expires in 5 minutes.");
                 mailSender.send(msg);
             } catch (Exception e) {
